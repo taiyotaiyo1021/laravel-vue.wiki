@@ -161,8 +161,8 @@ $ docker-compose up -d
 ### 2-1. プロジェクト作成
 コンテナに入り、Laravelプロジェクトを作成する。
 
-$ cd environment/development
-$ docker-compose exec php bash
+`$ cd environment/development`
+`$ docker-compose exec php bash`
 
 #### Laravelプロジェクト作成(9系を指定する)
 composer create-project "laravel/laravel=9.*"
@@ -186,8 +186,8 @@ DB_PASSWORD=root
 
 ### 3-2. マイグレーションの実行
 
-$ cd environment/development
-$ docker-compose exec php bash
+`$ cd environment/development`
+`$ docker-compose exec php bash`
 #### マイグレーションの実行
 root@de1e51270b2b:/var/www# php artisan migrate
 
