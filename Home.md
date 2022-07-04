@@ -173,7 +173,7 @@ composer create-project "laravel/laravel=9.*"
 ## 3. MySQL
 
 ### 3-1. .env設定
-MySQLコンテナ及びデータベースへの接続情報を.envに記載します。
+MySQLコンテナ及びデータベースへの接続情報を.envに記載する。
 
 ```php
 DB_CONNECTION=mysql
