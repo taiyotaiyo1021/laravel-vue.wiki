@@ -220,7 +220,7 @@ DB_PASSWORD=root
 `root@de1e51270b2b:/var/www# php artisan migrate`
 
 ## 参考サイト
-(DockerでLaravel-Mix(Laravel8×Vue3)環境構築)[https://qiita.com/A-Kira/items/6849c54ae6f6df884ade]
+[DockerでLaravel-Mix(Laravel8×Vue3)環境構築](https://qiita.com/A-Kira/items/6849c54ae6f6df884ade)
 
 4. Vue
 4-1. Vueインストール
