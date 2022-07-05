@@ -214,8 +214,9 @@ DB_PASSWORD=root
 `$ cd environment/development`
 
 `$ docker-compose exec php bash`
+`$ cd laravel`
 #### マイグレーションの実行
-`root@de1e51270b2b:/var/www# php artisan migrate`
+`root@de1e51270b2b:/var/www/laravel# php artisan migrate`
 
 ## 参考サイト
 [DockerでLaravel-Mix(Laravel8×Vue3)環境構築](https://qiita.com/A-Kira/items/6849c54ae6f6df884ade)
