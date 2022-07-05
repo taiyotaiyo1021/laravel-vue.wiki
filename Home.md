@@ -89,8 +89,6 @@ mbstring.language = "Japanese"
 phpコンテナ構築時に使われるDockerfileを作成する。
 
 ```php
-
-Dockerfile
 FROM php:8.0-fpm
 COPY php.ini /usr/local/etc/php/
 
