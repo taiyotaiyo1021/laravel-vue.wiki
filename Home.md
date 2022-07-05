@@ -86,7 +86,6 @@ mbstring.language = "Japanese"
 ```
 
 ### 1-2. PHP
-Dockerfile作成
 phpコンテナ構築時に使われるDockerfileを作成する。
 
 ```php
