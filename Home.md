@@ -42,8 +42,8 @@ services:
       - node
 
   mysql:
-　　　　　　　　//M1macを使用している場合のみ追加
-    //platform: linux/amd64 
+　　　　　　　　# M1macを使用している場合のみ追加
+    # platform: linux/amd64 
     build: docker/mysql
     container_name: mysql
     environment:
@@ -57,6 +57,30 @@ services:
       - ./docker/mysql/sql:/docker-entrypoint-initdb.d:cached
     ports:
       - 3306:3306
+
+PHP設定ファイルを作成する
+
+```
+php.ini
+zend.exception_ignore_args = off
+expose_php = on
+max_execution_time = 60
+max_input_vars = 1000
+upload_max_filesize = 64M
+post_max_size = 128M
+memory_limit = 256M
+error_reporting = E_ALL
+display_errors = on
+display_startup_errors = on
+log_errors = on
+error_log = /dev/stderr
+default_charset = UTF-8
+
+[Date]
+date.timezone = "Asia/Tokyo"
+[mbstring]
+mbstring.language = "Japanese"
+```
 
 volumes:
   mysql:
