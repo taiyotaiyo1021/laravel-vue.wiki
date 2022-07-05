@@ -433,3 +433,6 @@ node --version
 
 
 完了です😄✨
+
+## 参考サイト
+(DockerでLaravel-Mix(Laravel8×Vue3)環境構築)[https://qiita.com/A-Kira/items/6849c54ae6f6df884ade]
