@@ -222,19 +222,14 @@ DB_PASSWORD=root
 [DockerでLaravel-Mix(Laravel8×Vue3)環境構築](https://qiita.com/A-Kira/items/6849c54ae6f6df884ade)
 
 ## 4. Vue
-### 4-1. Vueインストール
+### 4-1. vueをインストール
 `$ cd environment/development`
 
-# nodeコンテナに入る
-docker-compose exec node bash
+`$ docker-compose exec node bash`
 
-# vueをインストール
-npm install vue@next vue-loader@next @vue/compiler-sfc
+`npm install vue@next vue-loader@next @vue/compiler-sfc`
 
-4-2. vite.config.jsを修正
-※ laravel9以前はwebpack.min.jsがデフォルトでインストールされていたがlaravel9では`vite.config.js`がインストールされるようになった。
-
-package.jsonを書き換える
+4-2. package.jsonを書き換える
 
 package.json
 ```php
@@ -264,7 +259,8 @@ package.json
     </body>
 </html>
 
-####Vite の設定ファイルをつくる
+4-3. vite.config.jsを修正
+※ laravel9以前はwebpack.min.jsがデフォルトでインストールされていたがlaravel9では`vite.config.js`がインストールされるようになった。
 
 `vite.config.js`
 ```php
@@ -280,13 +276,11 @@ export default defineConfig({
 })
 ```
 
-#### Vueコンポーネントをつくる
+4-4. Vueコンポーネントをつくる
 
 `resources/js/app.js`
 ```javascript
 import './bootstrap'
-
-// 👇 ここを追加しました
 
 import { createApp } from 'vue'
 
