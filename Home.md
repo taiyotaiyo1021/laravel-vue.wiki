@@ -187,7 +187,7 @@ RUN npm cache clean -f
 `$ docker-compose exec php bash`
 
 #### Laravelプロジェクト作成(9系を指定する)
-composer create-project "laravel/laravel=9.*"
+`composer create-project "laravel/laravel=9.*"`
 
 ### 2-2. 動作確認
 `localhost`にアクセスして下記の通りlaravelの画面が表示されていれば完了。
