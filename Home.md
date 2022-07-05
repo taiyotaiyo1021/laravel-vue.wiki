@@ -57,6 +57,9 @@ services:
       - ./docker/mysql/sql:/docker-entrypoint-initdb.d:cached
     ports:
       - 3306:3306
+
+    volumes:
+      mysql:
 ```
 PHP設定ファイルを作成する
 
@@ -80,10 +83,6 @@ default_charset = UTF-8
 date.timezone = "Asia/Tokyo"
 [mbstring]
 mbstring.language = "Japanese"
-```
-
-volumes:
-  mysql:
 ```
 
 ### 1-2. PHP
