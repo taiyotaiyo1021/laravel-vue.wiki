@@ -253,12 +253,12 @@ package.json
 テンプレートからViteのJavaScriptにアクセスできるようにする。
 
 `resources/views/welcome.blade.php`
-```
+```php
     <div id="app"></div>
       @vite
     </body>
 </html>
-
+```
 ### 4-3. vite.config.jsを修正
 ※ laravel9以前はwebpack.min.jsがデフォルトでインストールされていたがlaravel9では`vite.config.js`がインストールされるようになった。
 
