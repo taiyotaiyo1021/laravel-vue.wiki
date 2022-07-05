@@ -60,7 +60,7 @@ services:
 ```
 PHP設定ファイルを作成する
 
-php
+```php
 php.ini
 zend.exception_ignore_args = off
 expose_php = on
