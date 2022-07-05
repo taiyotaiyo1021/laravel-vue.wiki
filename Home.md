@@ -229,7 +229,7 @@ DB_PASSWORD=root
 
 `npm install vue@next vue-loader@next @vue/compiler-sfc`
 
-4-2. package.jsonを書き換える
+### 4-2. package.jsonを書き換える
 
 package.json
 ```php
@@ -259,7 +259,7 @@ package.json
     </body>
 </html>
 
-4-3. vite.config.jsを修正
+### 4-3. vite.config.jsを修正
 ※ laravel9以前はwebpack.min.jsがデフォルトでインストールされていたがlaravel9では`vite.config.js`がインストールされるようになった。
 
 `vite.config.js`
@@ -276,7 +276,7 @@ export default defineConfig({
 })
 ```
 
-4-4. Vueコンポーネントをつくる
+### 4-4. Vueコンポーネントをつくる
 
 `resources/js/app.js`
 ```javascript
