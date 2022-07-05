@@ -231,7 +231,7 @@ DB_PASSWORD=root
 
 ### 4-2. package.jsonを書き換える
 
-package.json
+`package.json`
 ```php
 {
     "private": true,
