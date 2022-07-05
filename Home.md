@@ -42,7 +42,8 @@ services:
       - node
 
   mysql:
-    platform: linux/amd64 //M1macを使用している場合のみ追加
+　　　　　　　　//M1macを使用している場合のみ追加
+    //platform: linux/amd64 
     build: docker/mysql
     container_name: mysql
     environment:
