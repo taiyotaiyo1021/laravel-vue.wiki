@@ -169,7 +169,10 @@ $ docker-compose up -d
 composer create-project "laravel/laravel=9.*"
 
 ### 2-2. 動作確認
-`localhost`にアクセスして下記のlaravelの画面が表示されていれば完了。
+`localhost`にアクセスして下記の通りlaravelの画面が表示されていれば完了。
+![スクリーンショット 2022-07-05 13 48 18](https://user-images.githubusercontent.com/97079563/177262689-adff3c43-42f4-4c42-ab5d-35f44b6a3ce9.jpg)
+
+
 
 ## 3. MySQL
 
@@ -193,3 +196,217 @@ DB_PASSWORD=root
 #### マイグレーションの実行
 `root@de1e51270b2b:/var/www# php artisan migrate`
 
+4. Vue
+4-1. Vueインストール
+`$ cd environment/development`
+
+# nodeコンテナに入る
+docker-compose exec node bash
+
+# vueをインストール
+npm install vue@next vue-loader@next @vue/compiler-sfc
+
+4-2. webpack.min.jsを修正
+※ laravel9以前はwebpack.min.jsがデフォルトでインストールされていたがlaravel9では`vite.config.js`がインストールされるようになった。
+
+package.jsonを書き換える
+
+package.json
+
+{
+    "private": true,
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^2.2.4",
+        "axios": "^0.25",
+        "lodash": "^4.17.19",
+        "postcss": "^8.1.14",
+        "vite": "^2.8.6",
+        "vite-plugin-laravel": "^0.2.0-beta.9"
+    }
+}
+※ （私の環境では）はじめ7行ありましたが、2行に置き換えました。
+
+ViteからJavaScript が読み込めるようにする
+そして、テンプレートからViteのJavaScriptにアクセスできるようにします。
+
+といっても、これはテンプレートに@viteをセットするだけでOKです！
+
+なお、後でVue 3のコンポーネントをつくるので、<div id="app"></div>も一緒にセットしておいてください。
+
+resources/views/welcome.blade.php
+
+        </div>
+
+        <div id="app"></div>
+        @vite
+
+    </body>
+</html>
+※ テストですので、welcom.blade.phpにセットしていますが、本来はlayouts/app.blade.phpなどにセットすることになると思います。
+
+Vite の設定ファイルをつくる
+そして、設定ファイルを用意します。
+
+vite.config.ts
+
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import laravel from 'vite-plugin-laravel'
+
+export default defineConfig({
+    plugins: [
+        vue(),
+        laravel()
+    ]
+})
+require() を import 形式へ変更
+ここがちょっとめんどうなのですが、ViteはESMで作られているようなので、app.js以下にある全てのrequire()をimportへ変更します。
+
+resources/js/app.js
+
+import './bootstrap'
+resources/js/bootstrap.js
+
+import _ from 'lodash';
+
+// 省略
+
+import axios from 'axios'
+
+axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+// 省略
+※ つまり、今後別のパッケージをインストールしてもrequire()ではなく、importを使うようにしてください。
+
+Vueコンポーネントをつくる
+では、せっかくですのでVue 3でコンポーネントをつくり、welcome.blade.phpで表示できるようにしてみましょう。
+
+resources/js/app.js
+
+import './bootstrap'
+
+// 👇 ここを追加しました
+
+import { createApp } from 'vue'
+
+import App from './vue/App.vue'
+createApp(App).mount('#app')
+resources/js/vue/App.vue
+
+<script setup>
+
+  import { ref } from 'vue'
+
+  const count = ref(0)
+  const addCount = () => {
+
+    count.value++
+
+  }
+
+</script>
+
+<template>
+  <button @click="addCount">{{ count }} 回クリックしました！</button>
+</template>
+テストしてみる
+では、ここまで来たらViteを動かすことができますので、実際に試してみましょう❗
+
+以下のコマンドを実行してみてください。
+
+すると・・・・・・
+
+
+
+はい❗Viteが起動しました。
+
+では、この状態でトップページ「http://******/」にアクセスしてみましょう。
+
+
+
+はい❗
+さきほど追加したコンポーネントが表示されています。
+
+では、何回かクリックしてみましょう。
+
+どうなるでしょうか・・・・・・
+
+
+
+はい❗
+ちゃんとカウントされています。
+
+では、ブログでは分かりにくいかもしれませんが、Viteがどれだけリアルタイムに変更を反映させてくれるかも確認したいので、コンポーネントを英語バージョンへ変更してみます。
+
+<template>
+  <button @click="addCount">Clicked count: {{ count }}</button>
+</template>
+ファイルを保存すると・・・・・・？？
+
+
+
+はい❗ほぼビルドを使わないのと同じぐらいリアルタイムで反映されました。
+しかもすごいことに、クリック回数が保持されたまま変更されています。
+
+Viteおそるべし😲✨
+
+そして、最後に実際に本番環境用にビルドできるか確認してみます。
+まず、現状のコマンドをCtrl + Cでクリアして（←環境で違うかも…）、以下のコマンドを実行してください。
+
+npm run build
+すると、以下のような表示になりビルドが完了しました。
+
+
+
+では、.envのAPP_ENVをproductionへ変更します。
+
+.env
+
+APP_ENV=production
+これで一度トップページをリロードして確認してみましょう。
+
+
+
+はい❗先ほどと同じく表示されています。
+では、ソースコードの方も確認しておきます。
+
+        </div>
+
+        <div id="app"></div>
+        
+        <!-- 👇 ここが Vite サーバーではなく、実際のファイルを参照しています -->
+        <script type="module" src="http://vite-l9.test/build/assets/app.d54f2625.js"></script>
+    </body>
+</html>
+はい❗
+実体のあるファイルを参照しています。
+
+成功です😄✨
+
+企業様へのご提案
+従来のlaravel-mixと比べると、Viteははるかに高速なレスポンスを実現しています。
+
+そのため、コードを変更するごとに必要となっていた「ビルド待ち」がほぼなくなるので、開発テンポがあがることが期待できます。
+
+もしLaravelにViteを導入されたい方はぜひお問い合わせからご連絡ください。お待ちしております。😄✨
+
+ちなみに： Ubuntu 20.04 に Node 16 をインストールする
+私が開発で利用しているUbuntu（Linux）は標準ではNodeJSのバージョンが12のままなので、LTS（長ーくサポートするバージョン）の16をインストールします。
+
+と言っても以下のコマンド２つを実行するだけでOKです👍
+
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt-get install -y nodejs
+これでインストールが完了です。
+以下のコマンドで確認してみましょう！
+
+node --version
+実際にやってみて結果はこちら。
+
+
+
+完了です😄✨
