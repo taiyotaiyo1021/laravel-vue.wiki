@@ -166,7 +166,6 @@ CREATE DATABASE IF NOT EXISTS sample_test
 
 ### 1-5. Node
 ```php
-Dockerfile
 FROM node:16.0.0
 WORKDIR /project
 
