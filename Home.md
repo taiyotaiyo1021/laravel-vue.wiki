@@ -179,8 +179,9 @@ RUN npm cache clean -f
 
 ### 1-6. Docker起動
 
-$ cd environment/development
-$ docker-compose up -d
+`$ cd environment/development`
+
+`$ docker-compose up -d`
 
 ## 2. Laravel			
 ### 2-1. プロジェクト作成
