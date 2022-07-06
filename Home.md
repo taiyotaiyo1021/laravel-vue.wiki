@@ -5,7 +5,7 @@
 ![スクリーンショット 2022-07-04 17 06 04](https://user-images.githubusercontent.com/97079563/177110589-ebb89fd3-7b22-4a97-99e7-3808501802c5.jpg)
 
 
-## docker周りの環境構築				
+## 1. docker
 		
 ### 1-1. docker-compose.ymlファイルの作成
 ```php
@@ -305,3 +305,6 @@ resources/js/vue/App.vue
   <button @click="addCount">{{ count }} 回クリックしました！</button>
 </template>
 ```
+
+## 5. テーブル作成クエリ
+※ マイグレーションがうまくいかないため、直接sqlを流す
