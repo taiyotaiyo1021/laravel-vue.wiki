@@ -27,7 +27,6 @@ services:
 #    command: bash -c "
 #      npm install;
 #      npm run watch;
-#      "
 
   nginx:
     image: nginx
@@ -42,7 +41,7 @@ services:
       - node
 
   mysql:
-　　　　　　　　# M1macを使用している場合のみ追加
+　　　　　　　　# M1macを使用している場合は下記のコメントアウトを外す
     # platform: linux/amd64 
     build: docker/mysql
     container_name: mysql
@@ -305,6 +304,3 @@ resources/js/vue/App.vue
   <button @click="addCount">{{ count }} 回クリックしました！</button>
 </template>
 ```
-
-## 5. テーブル作成クエリ
-※ マイグレーションがうまくいかないため、直接sqlを流す
